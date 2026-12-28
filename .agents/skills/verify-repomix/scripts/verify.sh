@@ -162,6 +162,7 @@ EOF
   cp "$fixtures/rust/declarations.rs" "$fixtures/php/declarations.php" "$s/src/"
   cp "$fixtures/java/annotations.java" "$s/src/"
   cp "$fixtures/c_sharp/annotations.cs" "$s/src/"
+  cp "$fixtures/rust/annotations.rs" "$s/src/"
   cp "$fixtures/dart/declarations.dart" "$s/src/"
   cp "$fixtures/c/members.c" "$fixtures/cpp/members.cpp" "$s/src/"
   cp "$fixtures/java/declarations.java" "$s/src/Color.java"
@@ -381,6 +382,7 @@ cmd_cli() {
   if [ "$label" = head ]; then
     expect compress        has   '@Entity'
     expect compress        has   '[Api] [Route("cats")]'
+    expect compress        has   '#[derive(Debug)]'
     expect compress        has   '@F() // init'
     expect compress        has   'export const defaults = Object.freeze({'
     expect compress        has   'private count = 0'
